@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>响应式导航栏 · .nav-collapse 演示</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ============ Responsive navbar ============ -->
+  <nav class="navbar">
+    <a class="navbar-brand" href="#">MySite</a>
+
+    <!-- Hidden checkbox drives the open/closed state (pure-CSS toggle). -->
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">
+
+    <!-- The .nav-collapse button: visible only on mobile. -->
+    <label for="nav-toggle" class="nav-collapse" aria-label="展开/收起导航菜单">
+      <span class="nav-collapse-bar"></span>
+      <span class="nav-collapse-bar"></span>
+      <span class="nav-collapse-bar"></span>
+    </label>
+
+    <!-- Menu list: inline on desktop, collapsible on mobile. -->
+    <ul class="nav-menu">
+      <li><a href="#">首页</a></li>
+      <li><a href="#">产品</a></li>
+      <li><a href="#">文档</a></li>
+      <li><a href="#">价格</a></li>
+      <li><a href="#">联系我们</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============ Page content ============ -->
+  <main style="padding: 2rem 1.25rem; max-width: 720px;">
+    <h1>响应式导航栏演示</h1>
+    <p>
+      将浏览器窗口宽度调整到 <strong>768px 以下</strong>（或使用开发者工具的设备模拟），
+      右上角会出现 <code>.nav-collapse</code> 汉堡按钮。点击它即可展开 / 收起菜单，
+      并伴随展开动画与图标变换动画。
+    </p>
+    <p>详细的样式与动画说明请参见 <code>README.md</code>。</p>
+  </main>
+</body>
+</html>

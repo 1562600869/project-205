@@ -1,0 +1,123 @@
+/* =========================================================
+   Responsive Navbar — .nav-collapse toggle button
+   Pure-CSS toggle (checkbox hack), no JavaScript required.
+   ========================================================= */
+
+:root {
+  --nav-bg: #1f2933;
+  --nav-fg: #f5f7fa;
+  --nav-accent: #3b82f6;
+  --nav-breakpoint: 768px;          /* mobile threshold (see @media below) */
+  --nav-anim-duration: 0.35s;       /* expand / icon animation speed */
+  --nav-menu-max-height: 320px;     /* must exceed expanded menu height */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f0f2f5;
+  color: #1f2933;
+}
+
+/* ---------- Navbar shell ---------- */
+.navbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;                   /* lets the menu drop to its own row on mobile */
+  background: var(--nav-bg);
+  color: var(--nav-fg);
+  padding: 0.75rem 1.25rem;
+}
+
+.navbar-brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--nav-fg);
+  text-decoration: none;
+  margin-right: auto;               /* pushes the toggle button to the right edge */
+}
+
+/* ---------- Menu list ---------- */
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu a {
+  display: block;
+  color: var(--nav-fg);
+  text-decoration: none;
+  padding: 0.5rem 0;
+  transition: color 0.2s ease;
+}
+
+.nav-menu a:hover { color: var(--nav-accent); }
+
+/* ---------- The .nav-collapse toggle button ----------
+   Hidden on desktop; revealed inside the mobile @media query. */
+.nav-collapse {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 22px;
+  cursor: pointer;
+}
+
+.nav-collapse-bar {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--nav-fg);
+  transition:
+    transform var(--nav-anim-duration) ease,
+    opacity   var(--nav-anim-duration) ease;
+}
+
+/* The hidden checkbox that drives the open/closed state. */
+.nav-toggle-checkbox { display: none; }
+
+/* =========================================================
+   Mobile layout (<= 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+  /* Show the hamburger button. */
+  .nav-collapse { display: flex; }
+
+  /* Collapse the menu: stack vertically, full width, height 0. */
+  .nav-menu {
+    flex-direction: column;
+    flex-basis: 100%;
+    gap: 0;
+    max-height: 0;                   /* collapsed state */
+    overflow: hidden;
+    transition: max-height var(--nav-anim-duration) ease;  /* expand animation */
+  }
+
+  .nav-menu a {
+    padding: 0.75rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Checked == expanded: animate the menu open. */
+  .nav-toggle-checkbox:checked ~ .nav-menu {
+    max-height: var(--nav-menu-max-height);
+  }
+
+  /* Animate the three bars into an "X" while open. */
+  .nav-toggle-checkbox:checked ~ .nav-collapse .nav-collapse-bar:nth-child(1) {
+    transform: translateY(9.5px) rotate(45deg);
+  }
+  .nav-toggle-checkbox:checked ~ .nav-collapse .nav-collapse-bar:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-toggle-checkbox:checked ~ .nav-collapse .nav-collapse-bar:nth-child(3) {
+    transform: translateY(-9.5px) rotate(-45deg);
+  }
+}
